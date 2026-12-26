@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos | Mente Clara</title>
+  <style>
+    :root { --tinta:#1E2A5E; --naranja:#D9621C; --dorado:#B8860B; --hueso:#FBFAF6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--hueso); color:var(--tinta); line-height:1.7; font-size:1.08rem; }
+    .menu { background:var(--tinta); }
+    .menu nav { max-width:960px; margin:0 auto; padding:.4rem 1rem; }
+    .menu ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem 1.4rem; margin:0; padding:0; }
+    .menu a { color:var(--hueso); text-decoration:none; font-weight:600; padding:.45rem 0; display:inline-block; border-bottom:3px solid transparent; }
+    .menu a:hover, .menu a[aria-current="page"] { border-bottom-color:var(--naranja); }
+    .portada { text-align:center; padding:1.2rem 1rem 0; }
+    .logo { display:inline-flex; align-items:center; gap:1rem; text-decoration:none; }
+    .logo svg { width:80px; height:auto; }
+    .logo .nombre { font-family:"Century Gothic","Futura","Trebuchet MS",sans-serif; font-weight:700; font-size:1.8rem; letter-spacing:.25em; line-height:1.1; text-align:left; }
+    .logo .mente { color:var(--naranja); }
+    .logo .clara { color:var(--dorado); }
+    .olas { display:block; width:100%; height:30px; margin-top:.8rem; }
+    main { max-width:760px; margin:0 auto; padding:0 1rem 3rem; }
+    h1 { font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.2; margin:1rem 0 .5rem; }
+    h2 { font-size:1.5rem; margin:2rem 0 .6rem; padding-bottom:.3rem; border-bottom:3px solid var(--dorado); }
+    .entradilla { font-size:1.2rem; font-weight:600; }
+    .dato { background:#fff; border:2px solid var(--tinta); border-left:10px solid var(--naranja); border-radius:8px; padding:1rem 1.2rem; margin:1.5rem 0; }
+    .dato strong { display:block; font-size:1.3rem; }
+    .dato small { display:block; margin-top:.4rem; }
+    .consejos { background:#fff; border:3px solid var(--tinta); border-radius:12px; padding:1rem 1.4rem 1.2rem; margin:2rem 0; }
+    .consejos h2 { border:0; margin-top:.5rem; }
+    .consejos ul { list-style:none; padding:0; margin:0; }
+    .consejos li { padding:.5rem 0 .5rem 2rem; position:relative; border-bottom:1px solid rgba(30,42,94,.2); }
+    .consejos li:last-child { border-bottom:0; }
+    .consejos li::before { content:"✔"; position:absolute; left:0; color:var(--naranja); font-weight:700; }
+    .fuentes { font-size:.95rem; }
+    .boton { display:inline-block; background:var(--tinta); color:var(--hueso); font-weight:800; font-size:1.2rem; padding:.8rem 1.8rem; border:3px solid var(--tinta); border-radius:999px; text-decoration:none; }
+    a { color:var(--tinta); }
+    :focus-visible { outline:3px solid var(--naranja); outline-offset:2px; }
+    footer { background:var(--tinta); color:var(--hueso); text-align:center; padding:1.5rem 1rem; font-size:.95rem; border-top:6px solid var(--dorado); }
+    footer p { margin:.2rem 0; } footer a { color:var(--hueso); }
+    h3 { font-size:1.2rem; margin:1.2rem 0 .3rem; }
+    .consejos ol { margin:0; padding-left:1.4rem; }
+    .consejos ol li { padding-left:.4rem; }
+    .consejos ol li::before { content:none; }
+    details { background:#fff; border:2px solid var(--tinta); border-radius:8px; padding:.6rem 1rem; margin:.8rem 0; }
+    summary { cursor:pointer; font-weight:700; }
+    .recurso { background:#fff; border:2px solid var(--tinta); border-left:8px solid var(--dorado); border-radius:8px; padding:.8rem 1.1rem; margin:1rem 0; }
+    .recurso h3 { margin:.1rem 0 .3rem; }
+    .recurso p { margin:.3rem 0; }
+    .etiqueta { display:inline-block; border:2px solid var(--tinta); border-radius:999px; padding:0 .7rem; font-size:.85rem; font-weight:700; }
+    .video { position:relative; padding-bottom:56.25%; height:0; margin:.6rem 0; }
+    .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    figure { margin:1.5rem 0; } figure img { max-width:100%; height:auto; border-radius:8px; }
+    .boton:hover { background:#2B3A7D; }
+    .carrusel { max-width:440px; margin:1rem auto; }
+    .carrusel .pista { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; border-radius:8px; }
+    .carrusel .slide { flex:0 0 100%; scroll-snap-align:center; margin:0; }
+    .carrusel .slide img { width:100%; height:auto; display:block; border-radius:8px; }
+    .carrusel figcaption { text-align:center; font-size:.9rem; padding:.4rem .2rem; }
+    .carrusel .controles { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-top:.4rem; }
+    .carrusel button { background:var(--tinta); color:var(--hueso); border:0; border-radius:999px; padding:.6rem 1.1rem; min-height:44px; font:inherit; font-weight:700; cursor:pointer; }
+    .carrusel button:hover { background:#2B3A7D; }
+    .carrusel button:disabled { opacity:.4; cursor:not-allowed; }
+    .recurso { display:flex; gap:1rem; align-items:flex-start; }
+    .recurso .rico { flex:none; width:56px; height:56px; border-radius:50%; background:var(--tinta); display:flex; align-items:center; justify-content:center; }
+    .recurso .rico svg { width:30px; height:30px; }
+    .recurso img.mini { flex:none; width:72px; height:auto; border-radius:6px; border:2px solid var(--tinta); }
+    .recurso .cuerpo { flex:1; min-width:0; }
+    @media (max-width:520px) { .recurso { flex-direction:column; } }
+    .foto { margin:.6rem 0 1rem; }
+    .foto img { width:100%; height:auto; display:block; border-radius:12px; }
+  </style>
+</head>
+<body>
+<div class="menu">
+  <nav aria-label="Menú principal">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sueno.html">Descanso</a></li>
+      <li><a href="concentracion.html">Concentración</a></li>
+      <li><a href="ciberconvivencia.html">Ciberconvivencia</a></li>
+      <li><a href="desinformacion.html">Desinformación</a></li>
+      <li><a href="recursos.html">Recursos</a></li>
+      <li><a href="resultados.html">Resultados</a></li>
+      <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+      <li><a href="encuesta.html">Encuesta</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="portada">
+  <a class="logo" href="index.html" aria-label="Mente Clara, ir al inicio">
+    <svg viewBox="0 0 120 84" role="img" aria-label="Logotipo de Mente Clara: un sol sobre las olas">
+      <g stroke="#D9621C" stroke-width="4.5" stroke-linecap="round">
+        <line x1="60" y1="25" x2="60" y2="12"/><line x1="44.5" y1="29.9" x2="37.6" y2="19.6"/><line x1="75.5" y1="29.9" x2="82.4" y2="19.6"/>
+        <line x1="34.6" y1="42.8" x2="22.8" y2="38.2"/><line x1="85.4" y1="42.8" x2="97.2" y2="38.2"/>
+      </g>
+      <path d="M38 54 A22 22 0 0 1 82 54 Z" fill="#B8860B"/>
+      <g fill="none" stroke="#B8860B" stroke-width="3.8" stroke-linecap="round">
+        <path d="M22 64 q9.5 -9 19 0 t19 0 t19 0 t19 0"/><path d="M22 74 q9.5 -9 19 0 t19 0 t19 0 t19 0"/>
+      </g>
+    </svg>
+    <span class="nombre"><span class="mente">MENTE</span><br><span class="clara">CLARA</span></span>
+  </a>
+  <svg class="olas" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20" fill="none" stroke="#B8860B" stroke-width="3"/>
+  </svg>
+</header>
+
+<main>
+
+  <h1>Recursos recomendados</h1>
+  <p class="entradilla">Estos son los vídeos, guías y herramientas que nos han ayudado a nosotras mientras preparábamos la web. Los hemos elegido porque son fiables y se comprenden fácilmente.</p>
+
+  <h2>Descanso y sueño</h2>
+  <figure class="foto">
+    <img src="recursos-sueno.jpg" alt="Dormitorio de noche con una cama deshecha junto a una ventana por la que se ve una luna llena." width="728" height="408" loading="lazy">
+  </figure>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 8c4-2 8-2 12 1v15c-4-3-8-3-12-1zM28 8c-4-2-8-2-12 1v15c4-3 8-3 12-1z" fill="none" stroke="#FBFAF6" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>Infancia y adolescencia: salud y hábitos</h3>
+    <p><span class="etiqueta">Guía</span> · Escuela de Pacientes, Junta de Castilla y León (Sacyl)</p>
+    <p>Es una guía de la Junta de Castilla y León con recomendaciones para el buen descanso de los adolescentes. La recomendamos porque en esta aparecen cuántas horas se recomienda dormir según la edad que se tenga y los hábitos a seguir respecto al uso de pantallas. Es una buena forma de comprobar si estás durmiendo lo suficiente. <a href="https://www.saludcastillayleon.es/escueladepacientes/es/ciudadania/infancia-adolescencia">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="4" width="18" height="24" rx="2.5" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>Nuevas recomendaciones sobre pantallas en infancia y adolescencia</h3>
+    <p><span class="etiqueta">Artículo</span> · Asociación Española de Pediatría (AEP)</p>
+    <p>Es un artículo donde pediatras especializados explican el uso de pantallas recomendable según la edad y advierte de que su uso excesivo puede alterar el sueño. Lo recomendamos porque al ser una asociación médica certificada, la información es fiable y fácil de leer. <a href="https://enfamilia.aeped.es/printpdf/noticias/nuevas-recomendaciones-sobre-pantallas-en-infancia-adolescencia">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 9h24M4 16h24M4 23h24" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="9" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="21" cy="16" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="13" cy="23" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/></svg></span>
+    <div class="cuerpo">
+    <h3>Modo descanso y bienestar digital del móvil</h3>
+    <p><span class="etiqueta">Herramienta</span> · Tu propio teléfono (Bienestar digital en Android, Tiempo de uso en iPhone)</p>
+    <p>No es necesaria ninguna instalación, porque viene incluida en el dispositivo. Permite programar un horario de uso responsable y silenciar las notificaciones por la noche. Lo recomendamos porque es la manera más efectiva de prescindir del móvil a la hora de dormir.</p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="26" height="18" rx="4" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M13 12l8 4-8 4z" fill="#FBFAF6"/></svg></span>
+    <div class="cuerpo">
+    <h3>The Importance of Sleep (What Happens to Your Body When You Don't Get Enough)</h3>
+    <p><span class="etiqueta">Vídeo</span> · Teloexplico (2024)</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/4vximN17so8" title="The Importance of Sleep (What Happens to Your Body When You Don't Get Enough)" allowfullscreen loading="lazy"></iframe></div>
+    <p>En unos cinco minutos explica por qué es necesario el descanso, qué le ocurre al cuerpo cuando no dormimos lo suficiente y cómo mejorarlo. Lo recomendamos porque es breve y muy visual, ideal para entenderlo sin la necesidad de leer.</p>
+    </div>
+  </article>
+
+  <h2>Concentración y estudio</h2>
+  <figure class="foto">
+    <img src="banner-concentracion.png" alt="Ilustración de una lámpara, un libro abierto, un lápiz y un reloj de 25 minutos." width="1200" height="300" loading="lazy">
+  </figure>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="4" width="18" height="24" rx="2.5" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>How to sharpen your attention and meet your goals</h3>
+    <p><span class="etiqueta">Artículo (en inglés)</span> · UC Newsroom, Universidad de California</p>
+    <p>Es un artículo de la Universidad de California que incluye consejos de la investigadora Gloria Mark, la autora del dato que usamos en nuestra página. Lo recomendamos porque proviene de una fuente universitaria y explica cómo mejorar la atención sin necesidad de culpar al móvil. Está en inglés, pero se entiende bien con un traductor. <a href="https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 9h24M4 16h24M4 23h24" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="9" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="21" cy="16" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="13" cy="23" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/></svg></span>
+    <div class="cuerpo">
+    <h3>Temporizador Pomodoro</h3>
+    <p><span class="etiqueta">Herramienta</span> · Cualquier reloj o temporizador del móvil</p>
+    <p>Es una técnica que consiste en estudiar 25 minutos y descansar 5. Solo hace falta el temporizador del móvil aunque también existen aplicaciones que, mediante recompensas virtuales, fomentan el estudio. La recomendamos porque ayuda a la concentración y a ser constante en el estudio sin exigirse demasiado. Además, si no te va bien, puedes cambiar los tiempos hasta encontrar los tuyos.</p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 9h24M4 16h24M4 23h24" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="9" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="21" cy="16" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="13" cy="23" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/></svg></span>
+    <div class="cuerpo">
+    <h3>Modo concentración o «no molestar»</h3>
+    <p><span class="etiqueta">Herramienta</span> · Tu propio teléfono</p>
+    <p>Silencia las notificaciones mientras estudias sin apagar el móvil, porque a veces es necesario buscar algo o abrir los apuntes. La recomendamos porque evita las interrupciones sin renunciar a la tecnología.</p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="26" height="18" rx="4" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M13 12l8 4-8 4z" fill="#FBFAF6"/></svg></span>
+    <div class="cuerpo">
+    <h3>How to Improve Your Concentration</h3>
+    <p><span class="etiqueta">Vídeo</span> · La Píldora Mágica (2020)</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/x2caFEUK6zg" title="How to Improve Your Concentration" allowfullscreen loading="lazy"></iframe></div>
+    <p>Da ideas para mejorar la concentración y habla de la multitarea y de los hábitos que ayudan a mantener la atención. Lo recomendamos porque complementa los consejos de nuestra página.</p>
+    </div>
+  </article>
+
+  <h2>Ciberconvivencia y ciberacoso</h2>
+  <figure class="foto">
+    <img src="banner-ciberconvivencia.png" alt="Ilustración de dos bocadillos de conversación, uno con un corazón, y un escudo con un visto." width="1200" height="300" loading="lazy">
+  </figure>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="4" width="18" height="24" rx="2.5" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>Los observadores, clave frente al ciberacoso</h3>
+    <p><span class="etiqueta">Artículo y vídeo</span> · INCIBE (Internet Segura for Kids)</p>
+    <p>Explica qué puede hacer quien presencia un caso de ciberacoso: no dar «me gusta», no compartir, apoyar a la víctima y avisar a un adulto. Lo recomendamos porque es de un organismo oficial y encaja con la idea de que quien lo llega a ver tiene más poder del que piensa. Incluye un vídeo animado. <a href="https://www.incibe.es/menores/blog/los-observadores-clave-frente-al-ciberacoso">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M9 5h4l2 6-3 2c1.5 3.5 4.500 6.500 8 8l2-3 6 2v4c0 1.500-1.200 2.500-2.600 2.500C14 26.500 5.500 18 5.500 8 5.500 6.500 7 5 9 5z" fill="#FBFAF6"/></svg></span>
+    <div class="cuerpo">
+    <h3>Línea de Ayuda en Ciberseguridad 017</h3>
+    <p><span class="etiqueta">Teléfono de ayuda</span> · INCIBE</p>
+    <p>Es un teléfono gratuito y confidencial donde puedes preguntar cualquier duda sobre ciberacoso y otros problemas en internet. Lo recomendamos porque es un servicio oficial y sirve como primer paso cuando no sabes a quién acudir. <a href="https://www.incibe.es/menores/ayuda">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 8c4-2 8-2 12 1v15c-4-3-8-3-12-1zM28 8c-4-2-8-2-12 1v15c4-3 8-3 12-1z" fill="none" stroke="#FBFAF6" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>Buenos hábitos contra el ciberacoso en el aula</h3>
+    <p><span class="etiqueta">Guía</span> · INCIBE (Internet Segura for Kids)</p>
+    <p>Reúne hábitos sencillos para prevenir el ciberacoso en clase y en los grupos de chat. Está pensada para el profesorado, pero sus ideas sirven para todo el mundo. La recomendamos porque da consejos prácticos y cercanos. <a href="https://www.incibe.es/menores/blog/buenos-habitos-contra-el-ciberacoso-en-el-aula">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="26" height="18" rx="4" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M13 12l8 4-8 4z" fill="#FBFAF6"/></svg></span>
+    <div class="cuerpo">
+    <h3>Ciberbullying - ¿Cómo evitar el ciberacoso?</h3>
+    <p><span class="etiqueta">Vídeo</span> · Smile and Learn - Español (2020)</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ZHQ03fSn9J0" title="Ciberbullying - ¿Cómo evitar el ciberacoso?" allowfullscreen loading="lazy"></iframe></div>
+    <p>Plantea situaciones del día a día, como compartir una foto vergonzosa de un amigo, para pensar cómo actuar. Es un vídeo sencillo, pensado para un público más joven. Lo recomendamos porque recuerda que las palabras tienen consecuencias y que no hay que callarse ante el acoso.</p>
+    </div>
+  </article>
+
+  <h2>Desinformación y pensamiento crítico</h2>
+  <figure class="foto">
+    <img src="recursos-desinformacion.jpg" alt="Lupa de mango dorado sobre un periódico que amplía un titular." width="1024" height="576" loading="lazy">
+  </figure>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 8c4-2 8-2 12 1v15c-4-3-8-3-12-1zM28 8c-4-2-8-2-12 1v15c4-3 8-3 12-1z" fill="none" stroke="#FBFAF6" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>Pasos para contrastar una noticia</h3>
+    <p><span class="etiqueta">Guía</span> · INCIBE (Oficina de Seguridad del Internauta)</p>
+    <p>Es una guía corta con los pasos para comprobar si una noticia es fiable antes de compartirla. La recomendamos porque es de un organismo oficial y se parece mucho al método de 5 pasos de nuestra página. <a href="https://www.incibe.es/ciudadania/blog/pasos-para-contrastar-una-noticia">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 9h24M4 16h24M4 23h24" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="9" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="21" cy="16" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/><circle cx="13" cy="23" r="3.2" fill="#1E2A5E" stroke="#FBFAF6" stroke-width="2.2"/></svg></span>
+    <div class="cuerpo">
+    <h3>La caja de herramientas de verificación</h3>
+    <p><span class="etiqueta">Herramientas</span> · Maldita.es</p>
+    <p>Reúne herramientas para comprobar imágenes, vídeos y datos. La recomendamos porque Maldita.es se dedica a verificar bulos y explica cómo hacerlo uno mismo. <a href="https://maldita.es/malditobulo/educacion-la-caja-de-herramientas-de-verificacion-para-que-no-te-la-cuelen">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="4" width="18" height="24" rx="2.5" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#FBFAF6" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div class="cuerpo">
+    <h3>La llave contra la desinformación de los menores en Internet</h3>
+    <p><span class="etiqueta">Artículo, vídeo y actividades</span> · INCIBE (Internet Segura for Kids)</p>
+    <p>Explica cómo detectar noticias falsas y enlaza con actividades y recursos para practicar. Está pensado para docentes, pero es útil para entender cómo se difunden los bulos. Lo recomendamos porque es de un organismo oficial y propone ejemplos para practicar. <a href="https://www.incibe.es/menores/blog/la-llave-contra-la-desinformacion-de-los-menores-en-internet">Abrir el recurso</a></p>
+    </div>
+  </article>
+  <article class="recurso">
+    <span class="rico" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="26" height="18" rx="4" fill="none" stroke="#FBFAF6" stroke-width="2.2"/><path d="M13 12l8 4-8 4z" fill="#FBFAF6"/></svg></span>
+    <div class="cuerpo">
+    <h3>¿Qué son las fake news? Consejos para reconocerlas</h3>
+    <p><span class="etiqueta">Vídeo</span> · Smile and Learn - Español (2020)</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qMRm4UE1gOc" title="¿Qué son las fake news? Consejos para reconocerlas" allowfullscreen loading="lazy"></iframe></div>
+    <p>Explica de forma corta y sencilla qué son las noticias falsas y da consejos básicos para reconocerlas. Es un vídeo pensado para un público más joven. Lo recomendamos como primer paso antes de aplicar el método de verificación de nuestra página.</p>
+    </div>
+  </article>
+
+  <h2>Nuestras infografías</h2>
+  <p>Desliza o usa las flechas para ver las cuatro, una por tema.</p>
+  <section class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Infografías de Mente Clara">
+    <div class="pista" tabindex="0" aria-live="polite">
+      <figure class="slide" id="inf-sueno">
+        <img src="infografia-sueno.png" alt="Infografía «Duerme bien, rinde más», de Mente Clara. Dato destacado: los adolescentes necesitan dormir entre 8 y 10 horas cada noche, según Sacyl. Explica que las notificaciones y el contenido de internet mantienen el cerebro activo. Da cinco consejos: dejar el móvil fuera de la cama, poner una hora de desconexión, usar un despertador normal, hacer una rutina tranquila y activar el modo descanso." width="800" height="2000" loading="lazy">
+        <figcaption>Descanso y sueño. Diseñada con ayuda de la inteligencia artificial Claude.</figcaption>
+      </figure>
+      <figure class="slide" id="inf-concentracion">
+        <img src="infografia-concentracion.png" alt="Infografía «El móvil no es la prisión del estudio», de Mente Clara. Dato destacado: la atención media en una pantalla bajó de unos 2 minutos y medio en 2003 a unos 47 segundos entre 2016 y 2020, según Gloria Mark. Explica que con el móvil cerca cambias de tarea sin darte cuenta, cada interrupción cuesta esfuerzo y vuelves a empezar a concentrarte. Da cinco consejos: dejar el móvil en otra habitación, silenciar las notificaciones, probar el Pomodoro con 25 minutos de estudio y 5 de descanso, apuntar tu plan y usar el móvil a tu favor." width="800" height="2000" loading="lazy">
+        <figcaption>Concentración y estudio. Diseñada con ayuda de la inteligencia artificial Claude.</figcaption>
+      </figure>
+      <figure class="slide" id="inf-ciberconvivencia">
+        <img src="infografia-ciberconvivencia.png" alt="Infografía «Detrás de cada pantalla se encuentra un usuario», de Mente Clara. Dato destacado: el 017 es un teléfono gratuito y confidencial de INCIBE, de 8:00 a 23:00 todos los días. Explica que quien ve un caso de ciberacoso puede ayudar: reírse o reenviar lo extiende, apoyar a la víctima cambia mucho y avisar a un adulto también ayuda. Da cinco consejos: guardar las pruebas, bloquear y denunciar, contárselo a alguien de confianza, llamar al 017 y, si lo ves, no compartirlo y escribir en privado a la persona afectada." width="800" height="2000" loading="lazy">
+        <figcaption>Ciberconvivencia. Diseñada con ayuda de la inteligencia artificial Claude.</figcaption>
+      </figure>
+      <figure class="slide" id="inf-desinformacion">
+        <img src="infografia-desinformacion.png" alt="Infografía «Antes de difundir, comprueba», de Mente Clara. Dato destacado: las noticias falsas tenían un 70 % más de probabilidad de ser retuiteadas que las verdaderas en Twitter, según un estudio del MIT de 2018. Explica por qué nos creemos los bulos: titulares que llaman la atención, fotos reales fuera de contexto y deepfakes creados con inteligencia artificial. Da cinco pasos: frenar, mirar quién lo dice, buscarlo en otros medios, comprobar la imagen y consultar un verificador." width="800" height="2000" loading="lazy">
+        <figcaption>Desinformación. Diseñada con ayuda de la inteligencia artificial Claude.</figcaption>
+      </figure>
+    </div>
+    <div class="controles">
+      <button type="button" id="ant" aria-label="Infografía anterior">‹ Anterior</button>
+      <span id="contador" aria-live="polite">1 de 4</span>
+      <button type="button" id="sig" aria-label="Infografía siguiente">Siguiente ›</button>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <p><strong>MENTE CLARA</strong> · Claridad en la red, calma en tu cabeza</p>
+  <p>Lara, Paula, Elsa y Lucía · TIC II, 2.º Bachillerato · 2026</p>
+  <p><a href="creditos.html">Fuentes y créditos</a></p>
+</footer>
+
+<script>
+// Carrusel de infografías
+(function () {
+  const pista = document.querySelector("#carrusel .pista");
+  const ant = document.getElementById("ant"), sig = document.getElementById("sig"), cont = document.getElementById("contador");
+  const total = pista.children.length;
+  const suave = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  function actual() { return Math.round(pista.scrollLeft / pista.clientWidth); }
+  function ir(i) { pista.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * pista.clientWidth, behavior: suave }); }
+  function actualizar() { const i = actual(); cont.textContent = (i + 1) + " de " + total; ant.disabled = i === 0; sig.disabled = i === total - 1; }
+  ant.addEventListener("click", () => ir(actual() - 1));
+  sig.addEventListener("click", () => ir(actual() + 1));
+  pista.addEventListener("scroll", () => requestAnimationFrame(actualizar));
+  pista.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); ir(actual() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual() - 1); } });
+  window.addEventListener("resize", () => ir(actual()));
+  actualizar();
+})();
+</script>
+<script>
+const archivo = location.pathname.split("/").pop() || "index.html";
+document.querySelectorAll(".menu a").forEach((a) => {
+  if (a.getAttribute("href") === archivo) a.setAttribute("aria-current", "page");
+});
+</script>
+</body>
+</html>

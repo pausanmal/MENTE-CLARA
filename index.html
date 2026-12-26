@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Mente Clara</title>
+  <style>
+    :root { --tinta:#1E2A5E; --naranja:#D9621C; --dorado:#B8860B; --hueso:#FBFAF6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--hueso); color:var(--tinta); line-height:1.7; font-size:1.08rem; }
+    .menu { background:var(--tinta); }
+    .menu nav { max-width:960px; margin:0 auto; padding:.4rem 1rem; }
+    .menu ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem 1.4rem; margin:0; padding:0; }
+    .menu a { color:var(--hueso); text-decoration:none; font-weight:600; padding:.45rem 0; display:inline-block; border-bottom:3px solid transparent; }
+    .menu a:hover, .menu a[aria-current="page"] { border-bottom-color:var(--naranja); }
+    .portada { text-align:center; padding:1.2rem 1rem 0; }
+    .logo { display:inline-flex; align-items:center; gap:1rem; text-decoration:none; }
+    .logo svg { width:80px; height:auto; }
+    .logo .nombre { font-family:"Century Gothic","Futura","Trebuchet MS",sans-serif; font-weight:700; font-size:1.8rem; letter-spacing:.25em; line-height:1.1; text-align:left; }
+    .logo .mente { color:var(--naranja); }
+    .logo .clara { color:var(--dorado); }
+    .olas { display:block; width:100%; height:30px; margin-top:.8rem; }
+    main { max-width:760px; margin:0 auto; padding:0 1rem 3rem; }
+    h1 { font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.2; margin:1rem 0 .5rem; }
+    h2 { font-size:1.5rem; margin:2rem 0 .6rem; padding-bottom:.3rem; border-bottom:3px solid var(--dorado); }
+    .entradilla { font-size:1.2rem; font-weight:600; }
+    .dato { background:#fff; border:2px solid var(--tinta); border-left:10px solid var(--naranja); border-radius:8px; padding:1rem 1.2rem; margin:1.5rem 0; }
+    .dato strong { display:block; font-size:1.3rem; }
+    .dato small { display:block; margin-top:.4rem; }
+    .consejos { background:#fff; border:3px solid var(--tinta); border-radius:12px; padding:1rem 1.4rem 1.2rem; margin:2rem 0; }
+    .consejos h2 { border:0; margin-top:.5rem; }
+    .consejos ul { list-style:none; padding:0; margin:0; }
+    .consejos li { padding:.5rem 0 .5rem 2rem; position:relative; border-bottom:1px solid rgba(30,42,94,.2); }
+    .consejos li:last-child { border-bottom:0; }
+    .consejos li::before { content:"✔"; position:absolute; left:0; color:var(--naranja); font-weight:700; }
+    .fuentes { font-size:.95rem; }
+    .boton { display:inline-block; background:var(--tinta); color:var(--hueso); font-weight:800; font-size:1.2rem; padding:.8rem 1.8rem; border:3px solid var(--tinta); border-radius:999px; text-decoration:none; }
+    a { color:var(--tinta); }
+    :focus-visible { outline:3px solid var(--naranja); outline-offset:2px; }
+    footer { background:var(--tinta); color:var(--hueso); text-align:center; padding:1.5rem 1rem; font-size:.95rem; border-top:6px solid var(--dorado); }
+    footer p { margin:.2rem 0; } footer a { color:var(--hueso); }
+    h3 { font-size:1.2rem; margin:1.2rem 0 .3rem; }
+    .consejos ol { margin:0; padding-left:1.4rem; }
+    .consejos ol li { padding-left:.4rem; }
+    .consejos ol li::before { content:none; }
+    details { background:#fff; border:2px solid var(--tinta); border-radius:8px; padding:.6rem 1rem; margin:.8rem 0; }
+    summary { cursor:pointer; font-weight:700; }
+    .recurso { background:#fff; border:2px solid var(--tinta); border-left:8px solid var(--dorado); border-radius:8px; padding:.8rem 1.1rem; margin:1rem 0; }
+    .recurso h3 { margin:.1rem 0 .3rem; }
+    .recurso p { margin:.3rem 0; }
+    .etiqueta { display:inline-block; border:2px solid var(--tinta); border-radius:999px; padding:0 .7rem; font-size:.85rem; font-weight:700; }
+    .video { position:relative; padding-bottom:56.25%; height:0; margin:.6rem 0; }
+    .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    figure { margin:1.5rem 0; } figure img { max-width:100%; height:auto; border-radius:8px; }
+    .boton:hover { background:#2B3A7D; }
+    .indice { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; }
+    .indice.menor { grid-template-columns:repeat(3,1fr); }
+    .indice a { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.4rem; height:100%; padding:1rem .6rem; background:#fff; border:2px solid var(--tinta); border-top:6px solid var(--dorado); border-radius:12px; text-decoration:none; color:var(--tinta); transition:transform .15s, background .15s; }
+    .indice a:hover { background:#F3F1EA; transform:translateY(-3px); }
+    .indice .ico { background:var(--tinta); border-radius:50%; width:3rem; height:3rem; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+    .indice strong { font-size:1rem; line-height:1.25; }
+    .indice .sub { font-size:.88rem; }
+    @media (max-width:720px) { .indice, .indice.menor { grid-template-columns:repeat(2,1fr); } }
+    @media (prefers-reduced-motion:reduce) { .indice a { transition:none; } .indice a:hover { transform:none; } }
+  </style>
+</head>
+<body>
+<div class="menu">
+  <nav aria-label="Menú principal">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sueno.html">Descanso</a></li>
+      <li><a href="concentracion.html">Concentración</a></li>
+      <li><a href="ciberconvivencia.html">Ciberconvivencia</a></li>
+      <li><a href="desinformacion.html">Desinformación</a></li>
+      <li><a href="recursos.html">Recursos</a></li>
+      <li><a href="resultados.html">Resultados</a></li>
+      <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+      <li><a href="encuesta.html">Encuesta</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="portada">
+  <a class="logo" href="index.html" aria-label="Mente Clara, ir al inicio">
+    <svg viewBox="0 0 120 84" role="img" aria-label="Logotipo de Mente Clara: un sol sobre las olas">
+      <g stroke="#D9621C" stroke-width="4.5" stroke-linecap="round">
+        <line x1="60" y1="25" x2="60" y2="12"/><line x1="44.5" y1="29.9" x2="37.6" y2="19.6"/><line x1="75.5" y1="29.9" x2="82.4" y2="19.6"/>
+        <line x1="34.6" y1="42.8" x2="22.8" y2="38.2"/><line x1="85.4" y1="42.8" x2="97.2" y2="38.2"/>
+      </g>
+      <path d="M38 54 A22 22 0 0 1 82 54 Z" fill="#B8860B"/>
+      <g fill="none" stroke="#B8860B" stroke-width="3.8" stroke-linecap="round">
+        <path d="M22 64 q9.5 -9 19 0 t19 0 t19 0 t19 0"/><path d="M22 74 q9.5 -9 19 0 t19 0 t19 0 t19 0"/>
+      </g>
+    </svg>
+    <span class="nombre"><span class="mente">MENTE</span><br><span class="clara">CLARA</span></span>
+  </a>
+  <svg class="olas" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20" fill="none" stroke="#B8860B" stroke-width="3"/>
+  </svg>
+</header>
+
+<main>
+
+  <h1>Bienvenida a Mente Clara</h1>
+  <p class="entradilla">Claridad en la red, calma en tu cabeza.</p>
+  <p>Somos un grupo de estudiantes de 2.º de Bachillerato y hemos creado esta web para ayudarte, si estás en la ESO o en Bachillerato, para que aprendas a usar la tecnología de forma saludable, responsable y ética. Aquí encontrarás consejos prácticos sobre el sueño, el estudio, la convivencia en internet y los bulos.</p>
+  <p>Queremos conocer cómo usas tú la tecnología: nuestra encuesta es anónima y dura unos 5 minutos.</p>
+  <p><a class="boton" href="encuesta.html">Contesta la encuesta</a></p>
+
+  <h2>Elige un tema</h2>
+  <ul class="indice">
+    <li><a href="sueno.html"><span class="ico" aria-hidden="true">🌙</span><strong>Descanso y sueño</strong><span class="sub">Pantallas, luz y horarios</span></a></li>
+    <li><a href="concentracion.html"><span class="ico" aria-hidden="true">📚</span><strong>Concentración y estudio</strong><span class="sub">Multitarea y atención</span></a></li>
+    <li><a href="ciberconvivencia.html"><span class="ico" aria-hidden="true">💬</span><strong>Ciberconvivencia</strong><span class="sub">Respeto y empatía en la red</span></a></li>
+    <li><a href="desinformacion.html"><span class="ico" aria-hidden="true">🔍</span><strong>Desinformación</strong><span class="sub">Bulos y verificación</span></a></li>
+  </ul>
+  <h2>Y además</h2>
+  <ul class="indice menor">
+    <li><a href="recursos.html"><span class="ico" aria-hidden="true">🎬</span><strong>Recursos</strong><span class="sub">Vídeos, guías e infografías</span></a></li>
+    <li><a href="resultados.html"><span class="ico" aria-hidden="true">📊</span><strong>Resultados</strong><span class="sub">Lo que ha respondido la gente</span></a></li>
+    <li><a href="sobre-nosotros.html"><span class="ico" aria-hidden="true">👋</span><strong>Sobre nosotros</strong><span class="sub">Quiénes somos y cómo lo hicimos</span></a></li>
+  </ul>
+</main>
+
+<footer>
+  <p><strong>MENTE CLARA</strong> · Claridad en la red, calma en tu cabeza</p>
+  <p>Lara, Paula, Elsa y Lucía · TIC II, 2.º Bachillerato · 2026</p>
+  <p><a href="creditos.html">Fuentes y créditos</a></p>
+</footer>
+
+<script>
+const archivo = location.pathname.split("/").pop() || "index.html";
+document.querySelectorAll(".menu a").forEach((a) => {
+  if (a.getAttribute("href") === archivo) a.setAttribute("aria-current", "page");
+});
+</script>
+</body>
+</html>
